@@ -56,6 +56,38 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | DATABASE_URL   | DB connection string (empty = SQLite)         |
 | FLASK_DEBUG    | `1` to enable debug mode                      |
 
-## Docker
-Dockerfile and docker-compose.yml: to be added (Member 4).
-The app listens on port 5000 and waits for the database to be ready on startup.
+## Docker (Docker Compose: Flask web + PostgreSQL)
+
+### Prerequisites
+- Docker Desktop (or Docker Engine) and Docker Compose v2
+- Git
+
+### Build and run
+```bash
+git clone https://github.com/alashroud/Taskflow.git
+cd Taskflow
+cp .env.example .env        # Windows PowerShell: copy .env.example .env
+# edit .env and set SECRET_KEY and POSTGRES_PASSWORD
+docker compose up --build -d
+```
+Open http://localhost:5000
+
+### Architecture
+```
+Browser -> web container (Flask + Gunicorn, port 5000) -> db container (PostgreSQL 16)
+                                                           |
+                                                  volume: postgres_data
+```
+
+### Useful commands
+| Purpose | Command |
+|---|---|
+| Show services | `docker compose ps` |
+| View logs | `docker compose logs -f` |
+| Stop (keeps data) | `docker compose down` |
+| Stop and DELETE data | `docker compose down -v` |
+| Rebuild after code changes | `docker compose up --build -d` |
+| Open psql in the database | `docker compose exec db psql -U <POSTGRES_USER> -d <POSTGRES_DB>` |
+
+The web container reaches the database at host `db` (the Compose service name).
+Data is stored in the named volume `postgres_data`, so it survives `docker compose down`.
