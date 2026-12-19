@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit Task' if task else 'New Task' }}</h2>
+<form method="post" class="task-form">
+  <label>Title *
+    <input type="text" name="title" maxlength="120" required
+           value="{{ form.get('title') if form else (task.title if task else '') }}">
+  </label>
+  <label>Description
+    <textarea name="description" rows="4">{{ form.get('description') if form else (task.description if task else '') }}</textarea>
+  </label>
+  <label>Assignee
+    <input type="text" name="assignee" maxlength="80"
+           value="{{ form.get('assignee') if form else (task.assignee if task else '') }}">
+  </label>
+  {% set cur_status = form.get('status') if form else (task.status if task else 'To Do') %}
+  {% set cur_priority = form.get('priority') if form else (task.priority if task else 'Medium') %}
+  <div class="row">
+    <label>Status
+      <select name="status">
+        {% for s in statuses %}<option {{ 'selected' if s == cur_status }}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority">
+        {% for p in priorities %}<option {{ 'selected' if p == cur_priority }}>{{ p }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Due date
+      <input type="date" name="due_date"
+             value="{{ form.get('due_date') if form else (task.due_date if task and task.due_date else '') }}">
+    </label>
+  </div>
+  <div>
+    <button class="btn" type="submit">Save</button>
+    <a class="btn secondary" href="{{ url_for('tasks.index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

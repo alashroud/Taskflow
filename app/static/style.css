@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f4f4f4; color: #111; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { background: #111; color: #fff; padding: 12px 0; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; }
+.brand { color: #fff; font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+main { padding-top: 20px; padding-bottom: 40px; }
+.btn { display: inline-block; background: #111; color: #fff; border: 1px solid #111; padding: 8px 14px;
+       border-radius: 4px; text-decoration: none; cursor: pointer; font-size: .9rem; }
+header .btn { background: #fff; color: #111; }
+.btn.secondary { background: #fff; color: #111; }
+.btn.danger { background: #fff; color: #b00020; border-color: #b00020; }
+.btn.small { padding: 4px 10px; font-size: .8rem; }
+.stats { display: flex; gap: 12px; margin-bottom: 16px; }
+.stat { flex: 1; background: #fff; border: 1px solid #ccc; padding: 12px; text-align: center; border-radius: 4px; }
+.stat span { display: block; font-size: 1.8rem; font-weight: bold; }
+.filters { display: flex; gap: 8px; margin-bottom: 16px; }
+.filters input, .filters select { padding: 8px; border: 1px solid #aaa; border-radius: 4px; }
+.filters input { flex: 1; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #ccc; }
+th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; font-size: .9rem; }
+th { background: #eee; }
+.actions { display: flex; gap: 6px; }
+.actions form { margin: 0; }
+.overdue { color: #b00020; font-weight: bold; }
+.empty { background: #fff; padding: 24px; text-align: center; border: 1px dashed #aaa; }
+.flash { padding: 10px 14px; margin-bottom: 14px; border-radius: 4px; border: 1px solid #111; background: #fff; }
+.flash.error { border-color: #b00020; color: #b00020; }
+.task-form { background: #fff; padding: 20px; border: 1px solid #ccc; border-radius: 4px; }
+.task-form label { display: block; margin-bottom: 14px; font-weight: bold; font-size: .9rem; }
+.task-form input, .task-form textarea, .task-form select { display: block; width: 100%; margin-top: 4px;
+       padding: 8px; border: 1px solid #aaa; border-radius: 4px; font-family: inherit; }
+.row { display: flex; gap: 12px; } .row label { flex: 1; }
+.detail { background: #fff; padding: 16px; border: 1px solid #ccc; }
+.detail dt { font-weight: bold; margin-top: 10px; } .detail dd { margin: 2px 0 0; }

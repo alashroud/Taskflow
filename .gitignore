@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment / secrets (never commit real credentials)
+.env
+*.env
+!.env.example
+
+# Local databases
+*.db
+*.sqlite3
+instance/
+
+# Docker (local volumes / overrides)
+docker-compose.override.yml
+pgdata/
+postgres_data/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / tests
+*.log
+.pytest_cache/
+.coverage

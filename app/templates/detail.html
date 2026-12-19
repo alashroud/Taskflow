@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<dl class="detail">
+  <dt>Description</dt><dd>{{ task.description or '-' }}</dd>
+  <dt>Assignee</dt><dd>{{ task.assignee or '-' }}</dd>
+  <dt>Status</dt><dd>{{ task.status }}</dd>
+  <dt>Priority</dt><dd>{{ task.priority }}</dd>
+  <dt>Due date</dt><dd>{{ task.due_date or '-' }}</dd>
+  <dt>Created</dt><dd>{{ task.created_at }}</dd>
+</dl>
+<a class="btn" href="{{ url_for('tasks.edit_task', task_id=task.id) }}">Edit</a>
+<a class="btn secondary" href="{{ url_for('tasks.index') }}">Back</a>
+{% endblock %}
